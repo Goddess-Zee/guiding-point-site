@@ -4,15 +4,38 @@ import Layout from '../layouts/Layout.astro';
 
 const positions = [
   {
+    title: "Accessibility Specialist",
+    tags: ["1099 Contractor", "Remote (US Only)", "Part-Time, Project-Based"],
+    summary:
+      "Test websites for nonprofits and public sector organizations, show teams exactly what to fix, and confirm the fixes work for people who use assistive technology. Individuals and accessibility companies are welcome.",
+    responsibilities: [
+      "Run manual and automated accessibility audits against WCAG 2.1 AA, WCAG 2.2 AA, and Section 508",
+      "Test with screen readers, keyboard only, zoom, and mobile assistive technology",
+      "Write clear findings that rank each issue and tell designers and developers how to fix it",
+      "Retest after fixes and document the results",
+      "Prepare Accessibility Conformance Reports using the VPAT format",
+      "Review designs and content early, before problems are built in",
+    ],
+    requirements: [
+      "3+ years of hands-on accessibility testing on live websites",
+      "Strong working knowledge of WCAG 2.1 AA, WCAG 2.2 AA, and Section 508",
+      "Skilled with NVDA, JAWS, or VoiceOver, plus tools such as axe or WAVE",
+      "Has completed VPAT-based conformance reports and can share a sample",
+      "Certification strongly preferred: IAAP CPACC, WAS, or CPWA, or DHS Trusted Tester",
+      "Can explain issues in plain language to people who are not technical",
+      "Nonprofit, public-sector, or government contracting experience required",
+    ],
+  },
+  {
     title: "UX / UI Designer",
     tags: ["1099 Contractor", "Remote (US Only)", "Part-Time & Full-Time"],
     summary:
-      "Design accessible, user-centered web experiences for government contractors and mission-driven nonprofits, from research and wireframes through polished, developer-ready interfaces.",
+      "We're adding two UX / UI designers to our contractor workbench. Design accessible, user-centered web experiences for government contractors and mission-driven nonprofits, from research and wireframes through polished, developer-ready interfaces.",
     responsibilities: [
       "Conduct user research, stakeholder interviews, and usability testing",
       "Create user flows, wireframes, and high-fidelity prototypes in Figma",
       "Build and maintain design systems and component libraries",
-      "Design to WCAG 2.1 AA and Section 508 accessibility standards",
+      "Design to WCAG 2.1 AA, WCAG 2.2 AA, and Section 508 accessibility standards",
       "Hand off clear specs and collaborate with developers through implementation",
     ],
     requirements: [
@@ -25,31 +48,10 @@ const positions = [
     ],
   },
   {
-    title: "Workflow Automation Specialist",
-    tags: ["1099 Contractor", "Remote (US Only)", "Part-Time & Full-Time"],
-    summary:
-      "Design, build, and document automations that connect our tools and remove manual work, from applicant intake and project onboarding to proposal tracking and client reporting.",
-    responsibilities: [
-      "Map existing manual processes and identify what is worth automating",
-      "Build and maintain automations across Airtable, ClickUp, Google Workspace, and Microsoft 365",
-      "Connect tools through APIs and webhooks (Zapier, Make, n8n, or Power Automate)",
-      "Add AI/LLM steps to workflows with human review checkpoints",
-      "Document every workflow so the team can maintain it after handoff",
-    ],
-    requirements: [
-      "3+ years building workflow automations in a business or consulting setting",
-      "Hands-on with Zapier, Make, n8n, or Power Automate, plus Airtable, ClickUp, or similar tools",
-      "Comfortable with APIs, webhooks, and JSON; Python or JavaScript scripting a plus",
-      "Experience integrating AI/LLM tools (OpenAI, Anthropic, etc.) into workflows",
-      "Careful with sensitive data: understands access control, error handling, and audit trails",
-      "Nonprofit, public-sector, or government contracting experience required",
-    ],
-  },
-  {
     title: "SEO / AEO / GEO Strategist",
     tags: ["1099 Contractor", "Remote (US Only)", "Part-Time & Full-Time"],
     summary:
-      "Own search visibility across traditional SEO, answer-engine optimization, and generative-engine optimization for Guiding Point and select clients, with a focus on nonprofit and public-sector search behavior.",
+      "Own search visibility across traditional SEO, answer-engine optimization, and generative-engine optimization for Guiding Point and select clients, with a focus on nonprofit and public-sector search behavior. Independent strategists, agencies, and SEO companies interested in partnering are all welcome.",
     responsibilities: [
       "Run technical SEO audits and translate findings into prioritized action plans",
       "Build and maintain content/keyword maps aligned to GovCon and nonprofit search intent",
@@ -62,6 +64,31 @@ const positions = [
       "Working knowledge of AEO/GEO principles (structured data, entity optimization, LLM-visible content)",
       "Proficient with Google Search Console, GA4, and keyword research tools (Ahrefs, SEMrush, or similar)",
       "Comfortable translating search data into plain-language recommendations for non-technical stakeholders",
+      "Able to show one or two examples of SEO, AEO, or GEO work, including what you did and the results",
+      "Nonprofit, public-sector, or government contracting experience required",
+    ],
+  },
+  {
+    title: "Content Strategist / Writer",
+    tags: ["1099 Contractor", "Remote (US Only)", "Part-Time, Project-Based"],
+    summary:
+      "Turn scattered or outdated website content into clear, accurate pages that help people find what they need. You'll support website migrations and new sites for nonprofits and public sector organizations.",
+    responsibilities: [
+      "Audit existing website content and recommend what to keep, rewrite, combine, or remove",
+      "Plan site structure and page outlines with our UX and SEO contractors",
+      "Write and edit web pages in plain language, in each client's voice",
+      "Gather content from clients and keep it organized and on schedule",
+      "Prepare content for migration, including headings, links, image descriptions, and page details for search",
+      "Check pages for accuracy and accessibility before launch",
+    ],
+    requirements: [
+      "3+ years writing or managing website content, with published samples",
+      "Experience with a website redesign or content migration",
+      "Strong plain-language writing and editing skills",
+      "Comfortable working in WordPress or a similar content management system",
+      "Working knowledge of SEO and accessible content practices",
+      "Uses AI tools responsibly and checks the facts in everything delivered",
+      "Spanish and English writing skills are a plus",
       "Nonprofit, public-sector, or government contracting experience required",
     ],
   },
@@ -84,6 +111,33 @@ const positions = [
       "Comfortable with Git-based workflows and Netlify (or comparable CI/CD) deployments",
       "Working knowledge of WCAG 2.1 AA accessibility standards and remediation practices",
       "Attention to performance (Core Web Vitals, mobile optimization)",
+      "Experience building multilingual WordPress websites is a plus",
+      "Nonprofit, public-sector, or government contracting experience required",
+    ],
+  },
+];
+
+// Roles hidden from the page for now. To bring one back, move it into
+// `positions` above, in the order you want it displayed.
+const hiddenPositions = [
+  {
+    title: "Workflow Automation Specialist",
+    tags: ["1099 Contractor", "Remote (US Only)", "Part-Time & Full-Time"],
+    summary:
+      "Design, build, and document automations that connect our tools and remove manual work, from applicant intake and project onboarding to proposal tracking and client reporting.",
+    responsibilities: [
+      "Map existing manual processes and identify what is worth automating",
+      "Build and maintain automations across Airtable, ClickUp, Google Workspace, and Microsoft 365",
+      "Connect tools through APIs and webhooks (Zapier, Make, n8n, or Power Automate)",
+      "Add AI/LLM steps to workflows with human review checkpoints",
+      "Document every workflow so the team can maintain it after handoff",
+    ],
+    requirements: [
+      "3+ years building workflow automations in a business or consulting setting",
+      "Hands-on with Zapier, Make, n8n, or Power Automate, plus Airtable, ClickUp, or similar tools",
+      "Comfortable with APIs, webhooks, and JSON; Python or JavaScript scripting a plus",
+      "Experience integrating AI/LLM tools (OpenAI, Anthropic, etc.) into workflows",
+      "Careful with sensitive data: understands access control, error handling, and audit trails",
       "Nonprofit, public-sector, or government contracting experience required",
     ],
   },
@@ -92,7 +146,7 @@ const positions = [
 
 <Layout
   title="Careers | Guiding Point Consulting"
-  description="Join Guiding Point Consulting as a 1099 contractor. Open roles in UX/UI design, workflow automation, web development, and SEO — supporting government contractors and mission-driven nonprofits."
+  description="Join Guiding Point Consulting as a 1099 contractor. Open roles in accessibility, UX/UI design, SEO, content strategy, and web development, supporting government contractors and mission-driven nonprofits."
 >
   <section class="careers-hero">
     <div class="container">
