@@ -1,0 +1,90 @@
+---
+// New Year Quick Start offer bar, shown above the header on every page.
+// Hides itself after January 31, 2027 (Tampa time). Once closed, it stays closed
+// in that browser. To take it down early, remove <PromoBanner /> from Layout.astro.
+---
+
+<script is:inline>
+  // Runs before the bar is drawn, so a closed or expired bar never flashes.
+  (function () {
+    var closed = false;
+    try { closed = localStorage.getItem('gpc-promo-2027-01') === 'closed'; } catch (e) {}
+    if (closed || Date.now() >= Date.parse('2027-02-01T00:00:00-05:00')) {
+      document.documentElement.classList.add('promo-off');
+    }
+  })();
+</script>
+
+<section class="promo-bar" aria-label="New Year offer">
+  <p>
+    <strong>New year, new website.</strong>{" "}
+    Nonprofit sites from $750 through January 31.{" "}
+    <a href="/quick-start-websites/">See the offer</a>
+  </p>
+  <button type="button" class="promo-close" aria-label="Close New Year offer">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+</section>
+
+<script is:inline>
+  (function () {
+    var button = document.querySelector('.promo-close');
+    if (!button) return;
+    button.addEventListener('click', function () {
+      try { localStorage.setItem('gpc-promo-2027-01', 'closed'); } catch (e) {}
+      document.documentElement.classList.add('promo-off');
+      // Keep keyboard users at the top of the page instead of losing their place.
+      var logo = document.querySelector('.logo-link');
+      if (logo) logo.focus({ preventScroll: true });
+    });
+  })();
+</script>
+
+<style is:global>
+  .promo-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    background: var(--prussian-blue);
+    color: var(--white);
+  }
+  .promo-bar p {
+    flex: 1;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    text-align: center;
+    color: inherit;
+  }
+  .promo-bar a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .promo-bar a:hover { text-decoration-thickness: 2px; }
+  .promo-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+  }
+  .promo-close:hover { background: rgba(255, 255, 255, 0.15); }
+  .promo-bar a:focus-visible,
+  .promo-close:focus-visible { outline: 2px solid var(--white); outline-offset: 1px; }
+  .promo-off .promo-bar,
+  body.menu-open .promo-bar { display: none; }
+  @media (max-width: 600px) { .promo-bar p { text-align: left; } }
+  @media print { .promo-bar { display: none; } }
+</style>
