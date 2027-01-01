@@ -1,0 +1,165 @@
+---
+// New Year Quick Start offer, on every page.
+// 1. A bold bar sits above the header.
+// 2. Once the bar is scrolled past or closed, it shrinks to a small tab in the corner.
+// 3. Closing the tab turns the offer off for good in that browser.
+// Everything hides itself after January 31, 2027 (Tampa time).
+// To take it down early, remove <PromoBanner /> from Layout.astro.
+---
+
+<script is:inline>
+  // Runs before the bar is drawn, so a closed or expired offer never flashes.
+  (function () {
+    var state = '';
+    try { state = localStorage.getItem('gpc-promo-2027-01-v2') || ''; } catch (e) {}
+    if (Date.now() >= Date.parse('2027-02-01T00:00:00-05:00')) state = 'closed';
+    if (state) document.documentElement.classList.add(state === 'small' ? 'promo-small' : 'promo-off');
+  })();
+</script>
+
+<section class="promo-bar" aria-label="New Year offer">
+  <div class="promo-inner">
+    <p class="promo-text">
+      <strong>New year, new website.</strong>
+      <span>Nonprofit sites from <b>$750</b>. Price ends January 31.</span>
+    </p>
+    <a class="promo-button" href="/quick-start-websites/">See the offer</a>
+  </div>
+  <button type="button" class="promo-close" data-promo="small" aria-label="Shrink New Year offer">
+    <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+</section>
+
+<aside class="promo-tab" aria-label="New Year offer, small">
+  <a href="/quick-start-websites/">New websites from $750</a>
+  <button type="button" class="promo-close" data-promo="closed" aria-label="Close New Year offer">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+</aside>
+
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    var bar = document.querySelector('.promo-bar');
+    if (!bar) return;
+
+    // Show the small tab only while the big bar is out of view.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        root.classList.toggle('promo-past', !entries[entries.length - 1].isIntersecting);
+      }).observe(bar);
+    }
+
+    document.querySelectorAll('.promo-close').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var state = button.getAttribute('data-promo');
+        try { localStorage.setItem('gpc-promo-2027-01-v2', state); } catch (e) {}
+        root.classList.remove('promo-small');
+        root.classList.add(state === 'small' ? 'promo-small' : 'promo-off');
+        // Keep keyboard users on the page instead of losing their place.
+        var next = document.querySelector(state === 'small' ? '.promo-tab a' : '.logo-link');
+        if (next) next.focus({ preventScroll: true });
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .promo-bar {
+    position: relative;
+    background: #e9b44c;
+    color: var(--prussian-blue);
+    padding: 1rem 4rem;
+  }
+  .promo-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 2.5rem;
+  }
+  .promo-text {
+    margin: 0;
+    color: inherit;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+  .promo-text strong {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .promo-text b { font-weight: 700; }
+  .promo-button {
+    flex: none;
+    padding: 0.875rem 1.75rem;
+    border-radius: 6px;
+    background: var(--dark-wine);
+    color: var(--white);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .promo-button:hover { background: var(--prussian-blue); }
+  .promo-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--prussian-blue);
+    cursor: pointer;
+  }
+  .promo-close:hover { background: rgba(2, 30, 51, 0.12); }
+  .promo-bar .promo-close { position: absolute; top: 50%; right: 0.75rem; margin-top: -22px; }
+
+  .promo-tab {
+    display: none;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 900;
+    align-items: center;
+    border-radius: 6px;
+    background: #e9b44c;
+    color: var(--prussian-blue);
+    box-shadow: 0 4px 16px rgba(2, 30, 51, 0.35);
+  }
+  .promo-tab a {
+    padding: 0.625rem 0.25rem 0.625rem 1rem;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .promo-past .promo-tab,
+  .promo-small .promo-tab { display: flex; }
+
+  .promo-button:focus-visible,
+  .promo-tab a:focus-visible,
+  .promo-close:focus-visible { outline: 3px solid var(--prussian-blue); outline-offset: 2px; }
+
+  .promo-small .promo-bar,
+  .promo-off .promo-bar,
+  .promo-off .promo-tab,
+  body.menu-open .promo-bar,
+  body.menu-open .promo-tab { display: none; }
+
+  @media (max-width: 700px) {
+    .promo-bar { padding: 0.875rem 3.5rem 1rem 1rem; }
+    .promo-inner { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .promo-text { font-size: 1rem; }
+    .promo-text strong { font-size: 1.5rem; }
+    .promo-button { padding: 0.625rem 1.25rem; font-size: 1rem; }
+    .promo-bar .promo-close { top: 0.5rem; right: 0.5rem; margin-top: 0; }
+  }
+  @media print { .promo-bar, .promo-tab { display: none !important; } }
+</style>

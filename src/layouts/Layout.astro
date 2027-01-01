@@ -1,6 +1,7 @@
 ---
 import "../styles/modern.css";
 import CookieBanner from "../components/CookieBanner.astro";
+import PromoBanner from "../components/PromoBanner.astro";
 
 const {
   title = "Guiding Point Consulting",
@@ -75,6 +76,9 @@ const {
   </head>
 
   <body>
+
+    <!-- New Year offer bar -->
+    <PromoBanner />
 
     <!-- Header -->
     <header class="site-header">
