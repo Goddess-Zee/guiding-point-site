@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const title = "Nonprofit Website Modernization + AI Tools | Guiding Point Consulting";
-const description = "Guiding Point Consulting helps nonprofits modernize outdated websites, build AI content workflows, and train staff to use AI confidently. Practical digital strategy for mission-driven teams that keeps people at the center.";
+const title = "Website Design for Nonprofit Organizations | Guiding Point";
+const description = "Nonprofit website design for small teams, from a Tampa firm. One page or a full redesign, built to WCAG 2.1 AA, with training so your staff can keep it running.";
 ---
 
 <Layout title={title} description={description}>
@@ -10,16 +10,16 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
   <!-- HERO -->
   <section class="nfp-hero">
     <div class="nfp-container">
-      <p class="nfp-eyebrow">For Nonprofits + Mission-Driven Organizations</p>
-      <h1 class="nfp-hero-headline">Your mission deserves a digital presence that actually works for people.</h1>
+      <p class="nfp-eyebrow">Nonprofit Website Design + Practical AI</p>
+      <h1 class="nfp-hero-headline">Website design for nonprofit organizations that works for the people you serve.</h1>
       <p class="nfp-hero-sub">
-        Technology should bring people closer, not replace the connection between them.
-        We help nonprofits modernize their websites, build sustainable AI content workflows,
-        and train the staff who'll run them, without losing what makes your organization human.
+        People come to your site to get help, give or sign up. We design nonprofit websites
+        that make those things easy to find, then train your staff to keep the site running.
+        We also help with workflows and practical AI, so technology brings people closer.
       </p>
       <div class="nfp-hero-ctas">
-        <a href="/contact" class="nfp-btn-primary">Request a Free Website Audit</a>
-        <a href="#services" class="nfp-btn-secondary">See How We Help →</a>
+        <a href="#quick-start" class="nfp-btn-primary">See Website Options</a>
+        <a href="/website-audit/" class="nfp-btn-secondary">Get a Free Website Audit →</a>
       </div>
     </div>
   </section>
@@ -62,6 +62,55 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
           <li>A redesign feels too expensive, but the current site is costing you trust</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- QUICK START OFFER -->
+  <!-- Prices and dates switch by themselves on February 1, 2027. See the script at the bottom. -->
+  <section class="nfp-offer" id="quick-start">
+    <div class="nfp-container">
+      <p class="nfp-section-label">Nonprofit Website Design</p>
+      <h2>Need a nonprofit website soon? Start small.</h2>
+      <p class="nfp-offer-intro">
+        You may not need a big redesign. Quick Start gives your community one clear place to find
+        your hours, your programs and the donate button. You pick WordPress or custom code.
+      </p>
+
+      <div class="nfp-offer-grid">
+        <article class="nfp-offer-card">
+          <img src="/quick-start-websites/sample-desktop.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="One-page nonprofit website design example: a community food pantry with donate and find food buttons" />
+          <div class="nfp-offer-body">
+            <h3>Quick Start: one page</h3>
+            <p class="nfp-offer-price" data-after="$950">$750</p>
+            <ul>
+              <li>Live in 5 to 7 business days</li>
+              <li>Up to 7 sections, with a contact form and donate button</li>
+              <li>Built for phones first, and built to WCAG 2.1 AA</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="nfp-offer-card">
+          <img src="/quick-start-websites/sample-plus.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Three-page nonprofit website design example showing a programs page" />
+          <div class="nfp-offer-body">
+            <h3>Quick Start Plus: three pages</h3>
+            <p class="nfp-offer-price" data-after="$1,500">$1,250</p>
+            <ul>
+              <li>Live in 10 business days</li>
+              <li>Everything in Quick Start</li>
+              <li>Two more pages, such as Programs and Get Involved</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <p class="nfp-offer-note">
+        <span data-after="">These prices are for nonprofits that sign and pay a 50% deposit by January 31, 2027.
+        On February 1 they go to $950 and $1,500.</span>{" "}
+        Business days start once we agree on the plan and have your content and deposit.
+        The pictures show Harbor and Vine, a nonprofit we made up.
+      </p>
+      <a href="/quick-start-websites/" class="nfp-btn-primary">See everything that is included</a>
     </div>
   </section>
 
@@ -198,6 +247,33 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
     </div>
   </section>
 
+  <!-- QUESTIONS -->
+  <section class="nfp-faq">
+    <div class="nfp-container nfp-faq-inner">
+      <p class="nfp-section-label">Questions</p>
+      <h2>Nonprofit website design, answered.</h2>
+
+      <h3>How much does a nonprofit website cost?</h3>
+      <p>
+        It depends on what the site has to do. Our Quick Start sites begin at <span data-after="$950">$750</span>{" "}
+        for one page. Larger projects, such as events, member logins or moving years of content, are
+        priced after we talk. Your domain, hosting and donation platform fees are separate.
+      </p>
+
+      <h3>Can our staff update the site themselves?</h3>
+      <p>
+        Yes, if that is what you want. With WordPress, your team logs in and edits it. With custom code,
+        you send us the changes. Either way, you get a recorded walkthrough.
+      </p>
+
+      <h3>Who owns the website?</h3>
+      <p>
+        You do, once it is paid for. The accounts are set up in your organization's name,
+        so nobody can walk away with your password.
+      </p>
+    </div>
+  </section>
+
   <!-- FREE AUDIT CTA -->
   <section class="nfp-audit-cta">
     <div class="nfp-container nfp-audit-inner">
@@ -214,6 +290,15 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
   </section>
 
 </Layout>
+
+<script is:inline>
+  // February 1, 2027 (Tampa time): show the new prices and drop the January note.
+  if (Date.now() >= Date.parse('2027-02-01T00:00:00-05:00')) {
+    document.querySelectorAll('[data-after]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-after');
+    });
+  }
+</script>
 
 <style>
   /* ── Tokens (2026 rebrand) ── */
@@ -393,10 +478,52 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
     font-weight: 700;
   }
 
+  /* ── Quick Start offer ── */
+  .nfp-offer { padding: 5rem 0; background-color: var(--nfp-light); scroll-margin-top: 0; }
+  .nfp-offer h2, .nfp-faq h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    color: var(--nfp-navy);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .nfp-offer-intro {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #444;
+    max-width: 660px;
+    margin-bottom: 2.5rem;
+  }
+  .nfp-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 2rem;
+  }
+  .nfp-offer-card { background: #fff; border-radius: 6px; overflow: hidden; }
+  .nfp-offer-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+  .nfp-offer-body { padding: 1.5rem 2rem 2rem; }
+  .nfp-offer-body h3 { font-size: 1.25rem; font-weight: 700; color: var(--nfp-navy); }
+  .nfp-offer-price { font-size: 2.5rem; font-weight: 800; line-height: 1.2; color: var(--nfp-red); margin: 0.25rem 0 1rem; }
+  .nfp-offer-body ul { padding-left: 1.25rem; }
+  .nfp-offer-body li { font-size: 1rem; line-height: 1.6; color: #444; margin-bottom: 0.4rem; }
+  .nfp-offer-note { max-width: 720px; margin: 1.75rem 0; font-size: 1rem; line-height: 1.65; color: #444; }
+
+  /* ── Questions ── */
+  .nfp-faq { padding: 5rem 0; background-color: var(--nfp-light); }
+  .nfp-faq h3 { font-size: 1.125rem; font-weight: 700; color: var(--nfp-navy); margin: 1.75rem 0 0.4rem; }
+  .nfp-faq-inner > p:not(.nfp-section-label) { max-width: 680px; font-size: 1rem; line-height: 1.7; color: #444; }
+
   /* ── Services ── */
   .nfp-services {
     padding: 5rem 0;
-    background-color: var(--nfp-light);
+    background-color: var(--nfp-white);
   }
 
   .nfp-services h2 {
@@ -421,7 +548,8 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
   }
 
   .nfp-service-card {
-    background: var(--nfp-white);
+    background: #fff;
+    border: 1px solid #e0d8cc;
     border-radius: 6px;
     padding: 2rem;
     border-top: 3px solid var(--nfp-navy);
@@ -558,6 +686,8 @@ const description = "Guiding Point Consulting helps nonprofits modernize outdate
     }
 
     .nfp-services,
+    .nfp-offer,
+    .nfp-faq,
     .nfp-problem,
     .nfp-diff,
     .nfp-audit-cta {
